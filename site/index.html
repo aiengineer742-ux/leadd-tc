@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LeAAD-TC — Lebanese Autonomous Air-Defense Theater Control</title>
+<link rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="static/style.css" />
+</head>
+<body>
+<div id="splash">
+  <div class="splash-inner">
+    <h1>LeAAD&#8209;TC</h1>
+    <p>Autonomous Air-Defense Theater Control</p>
+    <div id="splash-status">BOOTING SENSORS</div>
+  </div>
+</div>
+
+<div id="wrap">
+  <header>
+    <div class="brand">
+      <span class="emblem">&#9898;</span>
+      <div>
+        <h1>LeAAD&#8209;TC</h1>
+        <span id="theater-name">LEBANON-AIR-C2</span>
+      </div>
+    </div>
+    <div class="status-strip">
+      <div class="stat"><label>MODE</label><span id="stat-mode">--</span></div>
+      <div class="stat"><label>ATTACK HZ</label><span id="stat-hz">--</span></div>
+      <div class="stat"><label>AUTONOMY</label><span id="stat-auto">ARMED</span></div>
+      <div class="stat"><label>TRACKS</label><span id="stat-tracks">0</span></div>
+      <div class="stat"><label>THREATS</label><span id="stat-threats">0</span></div>
+      <div class="stat"><label>ORDERS</label><span id="stat-orders">0</span></div>
+      <div class="stat"><label>EFFECTORS</label><span id="stat-eff">0</span></div>
+      <div class="stat"><label>VAULT</label><span id="stat-vault">--</span></div>
+      <div class="stat"><label>LINK</label><span id="stat-link">--</span></div>
+    </div>
+  </header>
+
+  <main>
+    <section id="map-pane">
+      <div id="map"></div>
+      <div id="legend">
+        <b>Threat</b>
+        <span><i class="dot cr"></i>CRITICAL</span>
+        <span><i class="dot al"></i>ALERT</span>
+        <span><i class="dot wa"></i>WATCH</span>
+        <span><i class="dot ok"></i>NONE</span>
+        <span class="sep"></span>
+        <b>Class</b>
+        <span><i class="dot uas"></i>UAS</span>
+        <span><i class="dot mil"></i>MIL</span>
+        <span><i class="dot civ"></i>CIV</span>
+      </div>
+    </section>
+
+    <aside id="side">
+      <div class="panel">
+        <div class="panel-title">AIRSPACE DEFENSE — LEBANON / SOUTH / BEQAA</div>
+        <ul id="airspace"></ul>
+      </div>
+      <div class="panel">
+        <div class="panel-title">ENGAGEMENT — CYBER + COMBAT EFFECTS</div>
+        <ul id="netatt"></ul>
+      </div>
+      <div class="panel">
+        <div class="panel-title">BOMBARDMENT / CBR</div>
+        <ul id="bombs"></ul>
+      </div>
+      <div class="panel">
+        <div class="panel-title">INCIDENTS</div>
+        <ul id="incidents"></ul>
+      </div>
+      <div class="panel">
+        <div class="panel-title">EFFECT ORDERS</div>
+        <ul id="orders"></ul>
+      </div>
+      <div class="panel">
+        <div class="panel-title">EFFECTORS</div>
+        <ul id="effectors"></ul>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<script src="static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+services:
+  leadd-core:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: leadd-tc
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+      - "50001:50001/udp"   # RF/DF sensor ingest
+    environment:
+      THEATER_NAME: "LEBANON-AIR-C2"
+      AUTONOMOUS: "true"
+      USE_SIMULATOR: "false"
+      PROTECT_ENABLED: "true"
+      PROTECT_FREQ_HZ: "444"
+      API_KEY: "${API_KEY:-leadd-ops-key-change-me}"
+      # Real sensor sources (fill in at field hookup)
+      ADSB_URL: "${ADSB_URL:-}"
+      RF_SENSORS_URL: "${RF_SENSORS_URL:-}"
+      AMQP_URL: "${AMQP_URL:-}"
+      # Real effectors — command endpoints of your EW / C-UAS / network hardware
+      EFFECTORS: "${EFFECTORS:-EW1,RF_JAM,33.8938,35.5018,800,http,http://10.0.2.11:9000/cmd,EW2,RF_JAM,34.4367,35.8497,800,http,http://10.0.2.12:9000/cmd,EW3,GNSS_JAM,33.2700,35.2037,250,http,http://10.0.2.13:9000/cmd,CU1,CUAS_KINETIC,33.8938,35.5018,150,relay,10.0.2.21,GEOD1,GEO_FENCE,33.8938,35.5018,0,policy,internal,NET1,NETDISRUPT,33.8938,35.5018,0,http,http://10.0.2.31:9090/cmd}"
+      NOTIFY_WEBHOOK: "${NOTIFY_WEBHOOK:-}"
+      TELEGRAM_BOT_TOKEN: "${TELEGRAM_BOT_TOKEN:-}"
+      TELEGRAM_CHAT_ID: "${TELEGRAM_CHAT_ID:-}"
+      SMTP_HOST: "${SMTP_HOST:-}"
+      SMTP_USER: "${SMTP_USER:-}"
+      SMTP_PASS: "${SMTP_PASS:-}"
+      SMTP_FROM: "${SMTP_FROM:-}"
+      SMTP_TO: "${SMTP_TO:-}"
+      # Seated emission codebook (host-mounted vault volume, read-only)
+      CRYPTO_JSON: "${CRYPTO_JSON:-/vault/codebook.json}"
+    volumes:
+      - ./vault:/vault:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys;sys.exit(0 if urllib.request.urlopen('http://localhost:8080/api/state').status==200 else 1)"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
